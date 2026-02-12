@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AK tech Skills</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Plyr Media Player -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+</head>
+<body>
+
+    <!-- AUTHENTICATION VIEW -->
+    <section id="auth-view" class="view active">
+        <div class="auth-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>LearnHub</h1>
+            </div>
+            
+            <div id="login-form">
+                <h2>Welcome Back</h2>
+                <input type="text" id="login-username" placeholder="Username">
+                <input type="password" id="login-password" placeholder="Password">
+                <button onclick="handleLogin()">Log In</button>
+                <p class="switch-auth">Don't have an account? <span onclick="toggleAuth('signup')">Sign Up</span></p>
+                <div class="demo-creds">
+                    <small><b>Demo Creds:</b></small><br>
+                    <small>Admin: admin / admin123</small><br>
+                    <small>Instructor: Alok / pass123</small>
+                </div>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <h2>Create Account</h2>
+                <input type="text" id="signup-name" placeholder="Full Name">
+                <input type="email" id="signup-email" placeholder="Email">
+                <input type="text" id="signup-username" placeholder="Username">
+                <input type="password" id="signup-password" placeholder="Password">
+                <select id="signup-role">
+                    <option value="student">Student</option>
+                    <option value="instructor">Instructor</option>
+                </select>
+                <!-- Instructor Details (Hidden unless instructor selected) -->
+                <div id="instructor-fields" class="hidden">
+                    <textarea id="signup-bio" placeholder="Qualifications & Experience"></textarea>
+                </div>
+                <button onclick="handleSignup()">Sign Up</button>
+                <p class="switch-auth">Have an account? <span onclick="toggleAuth('login')">Log In</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN APP VIEW -->
+    <section id="app-view" class="view hidden">
+        <!-- Top Header -->
+        <header class="app-header">
+            <div id="page-title">Home</div>
+            <div class="user-icon" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <main id="main-content">
+            <!-- Dynamic Content Injected Here -->
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="navTo('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="navTo('my-courses')">
+                <i class="fas fa-book-open"></i>
+                <span>My Learning</span>
+            </div>
+            <!-- Admin/Instructor Only Tab -->
+            <div class="nav-item hidden" id="admin-tab" onclick="navTo('dashboard')">
+                <i class="fas fa-chart-line"></i>
+                <span>Manage</span>
+            </div>
+            <div class="nav-item" onclick="navTo('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+    </section>
+
+    <!-- LESSON PLAYER OVERLAY -->
+    <div id="lesson-player" class="modal hidden">
+        <div class="modal-header">
+            <i class="fas fa-arrow-left" onclick="closePlayer()"></i>
+            <span id="player-title">Lesson Title</span>
+        </div>
+        <div class="modal-body" id="player-content">
+            <!-- Video/Text content -->
+        </div>
+        <div class="modal-footer">
+            <button id="mark-complete-btn" onclick="markLessonComplete()">Mark as Completed</button>
+        </div>
+    </div>
+
+    <!-- PWA INSTALL MODAL -->
+    <div id="install-modal" class="modal hidden" style="background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 2000;">
+        <div style="background: #1e293b; padding: 30px; border-radius: 15px; text-align: center; max-width: 90%; width: 350px; border: 1px solid #334155; color: white;">
+            <img src="logo.png" style="width: 80px; height: auto; margin-bottom: 15px;">
+            <h2 style="margin-bottom: 10px;">Install App</h2>
+            <p style="margin-bottom: 20px; color: #cbd5e1;">Download the Alok Tech Skills app for the best experience.</p>
+            <button onclick="installApp()" style="background: #00d2ff; color: black; padding: 12px 25px; border: none; border-radius: 8px; font-weight: bold; width: 100%; margin-bottom: 10px; cursor: pointer;">
+                Install Now
+            </button>
+            <button onclick="document.getElementById('install-modal').classList.add('hidden')" style="background: transparent; color: #94a3b8; border: none; cursor: pointer; text-decoration: underline;">
+                Maybe Later
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
